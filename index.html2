@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Foodie - Mobile App</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff8f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #ff5722;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .welcome {
+            padding: 20px;
+        }
+
+        .welcome h2 {
+            color: #333;
+        }
+
+        .search {
+            width: 85%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+        }
+
+        .menu {
+            padding: 15px;
+        }
+
+        .food-card {
+            background: white;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .food-card h3 {
+            margin: 5px 0;
+        }
+
+        .food-card p {
+            color: #777;
+        }
+
+        button {
+            background: #ff5722;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .cart {
+            background: white;
+            margin: 15px;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .order-btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍔 FOODIE</h1>
+    <p>Your Favourite Food, Delivered!</p>
+</header>
+
+<div class="welcome">
+    <h2>Welcome Food Lover!</h2>
+    <p>What would you like to eat today?</p>
+    <input class="search" type="text"
+    id="search" placeholder="Search food..."
+    oninput="searchFood()">
+</div>
+
+<div class="menu">
+    <h2>Our Menu</h2>
+
+    <div class="food-card">
+        <div>
+            <h3>🍕 Pizza</h3>
+            <p>₹200</p>
+        </div>
+        <button onclick="addToCart('Pizza',200)">Add +</button>
+    </div>
+
+    <div class="food-card">
+        <div>
+            <h3>🍔 Burger</h3>
+            <p>₹100</p>
+        </div>
+        <button onclick="addToCart('Burger',100)">Add +</button>
+    </div>
+
+    <div class="food-card">
+        <div>
+            <h3>🍝 Pasta</h3>
+            <p>₹150</p>
+        </div>
+        <button onclick="addToCart('Pasta',150)">Add +</button>
+    </div>
+
+    <div class="food-card">
+        <div>
+            <h3>🥪 Sandwich</h3>
+            <p>₹80</p>
+        </div>
+        <button onclick="addToCart('Sandwich',80)">Add +</button>
+    </div>
+
+    <div class="food-card">
+        <div>
+            <h3>🥤 Cold Drink</h3>
+            <p>₹50</p>
+        </div>
+        <button onclick="addToCart('Cold Drink',50)">Add +</button>
+    </div>
+</div>
+
+<div class="cart">
+    <h2>🛒 Your Cart</h2>
+    <div id="cartItems">No items added.</div>
+    <h3 id="total">Total: ₹0</h3>
+
+    <button class="order-btn" onclick="placeOrder()">
+        Place Order
+    </button>
+</div>
+
+<footer>
+    <p>Thank you for choosing Foodie!</p>
+</footer>
+
+<script>
+    let cart = {};
+    let total = 0;
+
+    function addToCart(name, price) {
+
+        if (cart[name]) {
+            cart[name].quantity++;
+        } else {
+            cart[name] = {
+                price: price,
+                quantity: 1
+            };
+        }
+
+        updateCart();
+    }
+
+    function updateCart() {
+
+        let output = "";
+        total = 0;
+
+        for (let item in cart) {
+
+            let amount = cart[item].price *
+                         cart[item].quantity;
+
+            total += amount;
+
+            output += "<p>" + item +
+                      " x " + cart[item].quantity +
+                      " = ₹" + amount + "</p>";
+        }
+
+        document.getElementById("cartItems").innerHTML =
+            output || "No items added.";
+
+        document.getElementById("total").innerHTML =
+            "Total: ₹" + total;
+    }
+
+    function placeOrder() {
+
+        if (total === 0) {
+            alert("Please add food to your cart!");
+        } else {
+            alert("Your order has been placed successfully!");
+
+            cart = {};
+            updateCart();
+        }
+    }
+
+    function searchFood() {
+
+        let input = document.getElementById("search")
+                     .value.toLowerCase();
+
+        let cards = document.querySelectorAll(".food-card");
+
+        cards.forEach(function(card) {
+            card.style.display =
+                card.innerText.toLowerCase().includes(input)
+                ? "flex" : "none";
+        });
+    }
+</script>
+
+</body>
+</html>
